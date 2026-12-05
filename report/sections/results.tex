@@ -1,0 +1,42 @@
+\section{Résultats quantitatifs}
+\label{sec:resultats}
+L'audit des 14 coordonnées confirme l'absence de colonne constante.
+Les histogrammes de la figure~\ref{fig:distributions} montrent une forte
+asymétrie à droite pour la longueur totale du squelette et le nombre de
+branchements. Les coefficients de Pearson sont calculés sur les
+coordonnées effectivement utilisées par le moteur, après transformation
+des moments de Hu et standardisation. La figure~\ref{fig:correlation}
+présente la matrice complète.
+
+\resultfigure[tbp]{.95}{evaluation/distributions_features.png}
+  {Distributions des coordonnées standardisées et relation brute entre périmètre normalisé et circularité.}
+  {fig:distributions}
+
+\input{\reportbase figures/matrice_correlation.tex}
+\FloatBarrier
+
+Le coefficient de Pearson entre périmètre normalisé et circularité
+vaut \(-0{,}9317\). L'écart absolu maximal entre la circularité observée
+et \(4\pi/P_n^2\), où \(P_n=P/\sqrt S\), vaut
+\(1{,}11\times10^{-16}\). Les corrélations entre \(H_1\) et \(H_2\),
+entre \(H_1\) et \(H_4\), et entre \(H_2\) et \(H_4\) valent
+respectivement \(0{,}8609\), \(0{,}8538\) et \(0{,}8313\) après
+transformation. Celle entre longueur totale et nombre de branchements
+vaut \(0{,}8055\).
+
+\input{\reportbase sections/tableaux_resultats.tex}
+
+\begin{samepage}
+Pour les deux distances, la mAP de C dépasse celle de A, qui dépasse
+celle de B (tableau~\ref{tab:comparaison}). Chaque représentation
+obtient une mAP plus élevée avec Manhattan. D'après les valeurs non
+arrondies, le gain \(C-A\) vaut \(2{,}37\) points de mAP avec la
+distance euclidienne et \(1{,}72\) point avec Manhattan, sur une échelle
+de 0 à 100. Aux trois profondeurs testées, la précision moyenne diminue
+quand \(K\) augmente, tandis que le rappel moyen et le F1 moyen progressent.
+\par\end{samepage}
+
+\resultfigure[tbp]{.95}{evaluation/comparaison.png}
+  {Précision, rappel et F1 selon la profondeur, et mAP sur les classements complets.}
+  {fig:comparaison}
+\FloatBarrier

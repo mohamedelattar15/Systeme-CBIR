@@ -1,0 +1,42 @@
+\section{Discussion et limites}
+\paragraph{Redondance du bloc de forme.}
+Puisque \(P_n=P/\sqrt S\), \(4\pi S/P^2=4\pi/P_n^2\). Le lien est
+exact et non linéaire, ce qui explique qu'une redondance déterministe
+puisse coexister avec une valeur absolue de Pearson inférieure à un.
+Après standardisation, chaque colonne contribue encore séparément
+à la distance, alors que les deux décrivent la même propriété du contour.
+L'effet de retirer l'une des deux coordonnées n'a pas été mesuré.
+
+\paragraph{Apport et limites du squelette.}
+Deux silhouettes peuvent avoir des longueurs et des décomptes proches
+alors que leurs branches occupent des positions différentes. Ces
+statistiques décrivent l'organisation interne sans conserver la
+disposition relative des branches ni leur emplacement dans la silhouette.
+Les irrégularités, les trous et les détails fins peuvent modifier les
+jonctions ou engendrer des branches courtes. Le regroupement des
+pixels d'une jonction limite les comptages multiples, tandis que
+l'amincissement est sensible à la grille, au seuillage et au contour.
+Les longueurs en pixels sont aussi sensibles à la résolution, même après
+standardisation.
+
+\paragraph{Fusion et différences par catégorie.}
+La correction dimensionnelle règle le poids des blocs dans la fusion.
+Les coordonnées corrélées continuent de contribuer séparément à la
+distance de leur bloc. Les écarts par catégorie
+(tableau~\ref{tab:parcategorie}) montrent que le gain moyen recouvre
+des évolutions de sens opposés. Avec Manhattan, les écarts \(C-A\), calculés
+avant arrondi sur une échelle de 0 à 100, sont de \(+11{,}41\)
+points pour \texttt{camel}, \(-5{,}48\) pour \texttt{bell} et
+\(-5{,}37\) pour \texttt{classic}. L'expérience porte sur une
+pondération unique, \(\alpha=0{,}5\).
+
+\paragraph{Vérité terrain et portée.}
+Le préfixe fournit une règle reproductible qui attribue le même degré
+de pertinence à toutes les images d'un groupe. Les véhicules
+\texttt{classic} classés pour la requête \texttt{car} illustrent une
+limite de cette règle pour juger la ressemblance entre groupes. À
+l'intérieur des groupes \texttt{carriage} et \texttt{children}, la
+proximité visuelle des silhouettes peut faciliter certaines requêtes.
+L'exclusion du singleton réserve le calcul des moyennes aux requêtes
+qui ont au moins un voisin pertinent. La standardisation sur les 180 images, décrite à la
+section~\ref{sec:protocole}, borne la portée de ces comparaisons.

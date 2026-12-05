@@ -1,0 +1,34 @@
+\section{Méthodologie de prétraitement}
+\label{sec:pretraitement}
+Toutes les expériences partent du même masque pour une image donnée.
+Le module \path{src/preprocessing.py} le produit en quatre étapes.
+\begin{enumerate}
+  \item Décoder le JPEG et le convertir en niveaux de gris avec Pillow.
+  \item Séparer les intensités \(I\geq128\) et \(I<128\). La classe
+  majoritaire sur le pourtour détermine le fond. Si les deux classes
+  sont à égalité, le module retient la classe majoritaire dans l'image
+  entière et choisit le fond sombre si l'égalité persiste. Il code le
+  premier plan par 255 et le fond par 0. Cette règle identifie un fond
+  sombre dans les 180 images du corpus.
+  \item Identifier les composantes connexes en connexité 8 avec SciPy
+  et relever leurs superficies. Conserver l'ensemble des composantes.
+  Les composantes secondaires de \texttt{bat-4.jpg}, \texttt{bat-18.jpg}
+  et \texttt{bat-19.jpg} occupent chacune 20~pixels. Celle de
+  \texttt{chopper-17.jpg} occupe un~pixel.
+  \item Recadrer sur la boîte englobante de tous les pixels blancs et
+  ajouter une marge noire de huit~pixels sur chaque côté. L'opération
+  préserve les proportions, l'orientation, la résolution et les détails
+  présents dans le masque seuillé. Le pipeline n'applique ni
+  redimensionnement, ni rotation, ni filtrage morphologique systématique.
+\end{enumerate}
+
+Pour chacune des 180 images, le test replace le masque recadré dans le
+cadre source et retrouve, pixel pour pixel, le masque obtenu juste après
+seuillage. La revue visuelle couvre aussi \texttt{bell-10.jpg}, les
+quatre masques à plusieurs composantes et les 48 silhouettes qui
+touchent un bord. Dans ce dernier cas, la marge ajoute du fond autour
+des pixels disponibles. Le JPEG ne montre rien au-delà du bord d'origine.
+
+\resultfigure[!t]{.95}{plots/pretraitement_avant_apres.png}
+  {Comparaison des JPEG convertis en niveaux de gris et des masques recadrés.}
+  {fig:pretraitement}

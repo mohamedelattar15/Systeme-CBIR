@@ -1,0 +1,88 @@
+% Présentation du rapport
+\definecolor{reportnavy}{HTML}{173451}
+\definecolor{reportmuted}{HTML}{506173}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.48em plus .12em minus .08em}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\textfloatsep}{17pt plus 4pt minus 3pt}
+\setlength{\intextsep}{14pt plus 3pt minus 3pt}
+\renewcommand{\arraystretch}{1.14}
+\newcommand{\reportneedspace}[1]{%
+  \par
+  \ifdim\pagegoal<\maxdimen
+    \ifdim\dimexpr\pagegoal-\pagetotal\relax<#1\relax
+      \newpage
+    \fi
+  \fi}
+
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.5ex plus -.7ex minus -.2ex}{1ex plus .2ex}%
+  {\normalfont\Large\sffamily\bfseries\color{reportnavy}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2ex plus -.5ex minus -.2ex}{.65ex plus .15ex}%
+  {\normalfont\large\sffamily\bfseries\color{reportnavy}}}
+\renewcommand{\@makecaption}[2]{%
+  \vskip\abovecaptionskip
+  \sbox\@tempboxa{\small\textbf{#1}\enspace #2}%
+  \ifdim\wd\@tempboxa>\hsize
+    {\small\textbf{#1}\enspace #2\par}%
+  \else
+    \hb@xt@\hsize{\hfil\box\@tempboxa\hfil}%
+  \fi
+  \vskip\belowcaptionskip}
+\newcommand{\ps@report}{%
+  \let\@mkboth\@gobbletwo
+  \def\@oddhead{\small\sffamily\color{reportmuted}%
+    EL ATTAR MOHAMED\hfil CBIR}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{\hfil\small\sffamily\color{reportnavy}\thepage\hfil}%
+  \let\@evenfoot\@oddfoot}
+\makeatother
+
+\renewenvironment{abstract}{%
+  \section*{\abstractname}%
+  \begin{list}{}{\setlength{\leftmargin}{.07\linewidth}%
+    \setlength{\rightmargin}{.07\linewidth}%
+    \setlength{\topsep}{.5em}}%
+  \item\relax
+}{\end{list}}
+
+\newcommand{\reportcover}{%
+  \hypersetup{pageanchor=false}%
+  \begin{titlepage}
+    \thispagestyle{empty}
+    \centering
+    \noindent\makebox[\linewidth]{%
+      \includegraphics[width=.44\linewidth,height=2.6cm,keepaspectratio]{\reportbase logo/logo-uae-1024x297.png}%
+      \hfill
+      \includegraphics[width=.44\linewidth,height=2.6cm,keepaspectratio]{\reportbase logo/fst-1024x383.png}%
+    }\par
+    \vspace{1.1cm}
+    {\sffamily\color{reportmuted} Université Abdelmalek Essaâdi\par
+      Faculté des Sciences et Techniques de Tanger\par}
+    \vfill
+    \begingroup
+      \setlength{\fboxsep}{12pt}%
+      \setlength{\fboxrule}{.6pt}%
+      \fcolorbox{reportnavy}{white}{%
+        \parbox{.88\linewidth}{\centering\sffamily\bfseries
+          \fontsize{30}{36}\selectfont\color{reportnavy}%
+          Recherche d'images par le contenu\par}}%
+      \par
+    \endgroup
+    \vspace{.65em}
+    {\sffamily\Large\color{reportmuted}
+      à partir de la forme, du contour et du squelette\par}
+    \vfill
+    {\sffamily\Large\bfseries EL ATTAR MOHAMED\par}
+    \vspace{.6em}
+    {\large Master Intelligence Artificielle et Sciences des Données\par}
+    \vspace{1.5em}
+    {\large Encadrant : M'hamed AIT KBIR\par}
+    \vfill
+    {\sffamily\color{reportmuted} Année universitaire 2026--2027\par}
+  \end{titlepage}%
+  \pagenumbering{roman}%
+  \hypersetup{pageanchor=true}%
+}

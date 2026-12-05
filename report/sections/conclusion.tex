@@ -1,0 +1,18 @@
+\section{Conclusion et perspectives}
+Sur \texttt{Formes/}, selon la pertinence définie par préfixe, l'ajout
+des statistiques de squelette à la représentation de forme augmente
+la mAP avec les deux distances. La fusion Manhattan atteint la
+meilleure mAP mesurée, \(0{,}7903\). Employées seules, les quatre
+statistiques de squelette obtiennent une mAP inférieure à celle de la
+forme et du contour. Les planches montrent aussi des requêtes pour
+lesquelles la forme seule retrouve davantage d'images de la catégorie
+attendue parmi les premiers résultats.
+
+La redondance entre circularité et périmètre normalisé motive une
+étude d'ablation qui retirerait l'une des deux coordonnées. Pour
+évaluer la stabilité du squelette, il resterait à examiner séparément
+l'effet du seuil, de la résolution et des petites ramifications.
+Des jugements explicites de pertinence visuelle entre catégories
+voisines éclaireraient les désaccords avec la règle par préfixe.
+Une collection indépendante servirait ensuite à évaluer le transfert
+avec des paramètres de standardisation fixés avant le test.

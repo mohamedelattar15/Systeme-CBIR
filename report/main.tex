@@ -1,0 +1,68 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage[a4paper,margin=2.5cm,headheight=15pt,headsep=12pt,footskip=24pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx,booktabs,tabularx}
+\usepackage[table]{xcolor}
+\usepackage{placeins}
+\usepackage[hidelinks]{hyperref}
+
+% Les chemins fonctionnent depuis la racine du projet et depuis report/.
+\IfFileExists{report/sections/introduction.tex}{%
+  \newcommand{\reportbase}{report/}%
+}{%
+  \newcommand{\reportbase}{}%
+}
+\input{\reportbase style.tex}
+\newcommand{\sectionfile}[1]{\input{\reportbase sections/#1.tex}}
+\newcommand{\reportfigureheight}{.58\textheight}
+\newcommand{\resultfigure}[5][htbp]{%
+  \begin{figure}[#1]
+    \centering
+    \includegraphics[width=#2\linewidth,height=\reportfigureheight,keepaspectratio]{\reportbase figures/#3}
+    \caption{#4}
+    \label{#5}
+  \end{figure}%
+}
+
+\hypersetup{pdftitle={Recherche d'images par le contenu},
+  pdfauthor={EL ATTAR MOHAMED}}
+
+\begin{document}
+\reportcover
+\pagestyle{plain}
+\begin{abstract}
+Sur un corpus fixe de 180 silhouettes, ce rapport mesure l'apport du
+squelette à la recherche par similarité géométrique. La comparaison porte
+sur les descripteurs de forme et de contour, les statistiques du squelette
+et leur fusion équilibrée. Avec une pertinence définie par préfixe, 179
+requêtes ont au moins un voisin pertinent et entrent dans les moyennes.
+La fusion avec la distance de Manhattan atteint une précision moyenne
+à cinq résultats de \(0{,}9095\) et une moyenne des précisions moyennes (mAP) de \(0{,}7903\). Par
+rapport au bloc de forme seul, elle gagne \(11{,}41\) points de mAP pour
+\texttt{camel} et en perd \(5{,}48\) pour \texttt{bell}. La
+standardisation étant estimée sur les 180 images, y compris les requêtes,
+ces résultats ne décrivent que ce corpus.
+\end{abstract}
+\clearpage
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\pagestyle{report}
+\sectionfile{introduction}
+\sectionfile{dataset}
+\sectionfile{preprocessing}
+\sectionfile{descriptors}
+\sectionfile{retrieval}
+\sectionfile{evaluation}
+\sectionfile{results}
+\sectionfile{qualitative}
+\sectionfile{discussion}
+\sectionfile{conclusion}
+\FloatBarrier
+\clearpage
+\bibliographystyle{plain}
+\bibliography{\reportbase references}
+\end{document}

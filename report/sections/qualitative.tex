@@ -1,0 +1,39 @@
+\section{Analyse qualitative}
+Les cinq requêtes illustrées ont été désignées dans la consigne de travail
+avant l'exécution de l'évaluation comparative. Le code reprend cette liste
+fixe pour produire les planches des cinq premiers résultats de chaque
+combinaison de représentation et de distance. Avec Manhattan, les cinq résultats
+de A et de C correspondent à la catégorie de la requête pour
+\texttt{apple-1.jpg} comme pour \texttt{bat-1.jpg}. B retrouve trois pommes
+et deux silhouettes du groupe \texttt{children}. Pour la chauve-souris,
+il place deux véhicules \texttt{classic} en tête et retrouve deux
+chauves-souris parmi les cinq premiers résultats.
+
+\begingroup
+\renewcommand{\reportfigureheight}{.73\textheight}
+\resultfigure[!t]{1}{evaluation/recherche_apple-1.png}{Résultats pour la pomme \texttt{apple-1.jpg}.}{fig:apple}
+
+Sur les requêtes \texttt{bird-1.jpg} et \texttt{bell-10.jpg}, la fusion
+retrouve moins d'images de la catégorie attendue que A seul. Avec les
+deux distances, \texttt{bird-2.jpg} est le seul oiseau que A place
+parmi les cinq premiers, au premier rang. B et C n'en retrouvent
+aucun à cette profondeur. Pour la cloche, la distance de Manhattan
+classe cinq cloches avec A, quatre avec C et deux avec B.
+
+Le préfixe de \texttt{car-01.jpg} ne compte aucun autre fichier. Avec
+Manhattan, les trois premières images classées par A sont des véhicules
+\texttt{classic}. Parmi les cinq premiers résultats, B classe cinq
+pommes, tandis que C classe quatre cloches et un véhicule
+\texttt{classic}. La silhouette de la requête et celles des trois
+véhicules classés en tête par A présentent une carrosserie allongée,
+un toit surélevé et des saillies arrondies sur le bord inférieur.
+Le profil de \texttt{classic-12.jpg} présente aussi un décrochement
+marqué à l'avant du toit, visible sur la requête. Ces traits sont
+observables malgré la différence de préfixe.
+
+\resultfigure[!t]{1}{evaluation/recherche_bat-1.png}{Résultats pour la chauve-souris \texttt{bat-1.jpg}.}{fig:bat}
+\resultfigure[!t]{1}{evaluation/recherche_bird-1.png}{Résultats pour l'oiseau \texttt{bird-1.jpg}.}{fig:bird}
+\resultfigure[!t]{1}{evaluation/recherche_car-01.png}{Résultats pour le singleton \texttt{car-01.jpg}.}{fig:car}
+\resultfigure[!t]{1}{evaluation/recherche_bell-10.png}{Résultats pour la cloche \texttt{bell-10.jpg}.}{fig:bell}
+\endgroup
+\FloatBarrier

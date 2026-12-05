@@ -1,0 +1,56 @@
+\section{Corpus et analyse exploratoire}
+\subsection{Composition du corpus}
+Les 180 fichiers \texttt{.jpg} du corpus se trouvent dans le même
+répertoire, \path{dataset/Formes/}. Tous se décodent au format JPEG.
+L'examen des silhouettes regroupées par préfixe confirme la cohérence
+visuelle des catégories utilisées pour l'évaluation. Le
+tableau~\ref{tab:effectifs} donne leurs effectifs.
+
+\begin{table}[htbp]
+\centering
+\caption{Répartition des 180 fichiers par préfixe.}
+\label{tab:effectifs}
+\begin{tabular}{lr lr}
+\toprule
+Préfixe & Effectif & Préfixe & Effectif \\
+\midrule
+\texttt{apple} & 20 & \texttt{car} & 1 \\
+\texttt{bat} & 20 & \texttt{carriage} & 20 \\
+\texttt{bell} & 20 & \texttt{children} & 20 \\
+\texttt{bird} & 20 & \texttt{chopper} & 20 \\
+\texttt{camel} & 19 & \texttt{classic} & 20 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\resultfigure{1}{plots/formes_mosaique.png}
+  {Exemples par préfixe. JPEG décodés en haut et masques exploratoires au seuil 128 en bas.}
+  {fig:mosaique}
+
+\subsection{Propriétés des images et des silhouettes}
+Le corpus comporte 80 couples largeur--hauteur. Les images mesurent de
+59 à 1\,110~pixels de large et de 64 à 819~pixels de haut. Les dimensions les plus
+fréquentes sont \(352\times288\) (41 images), \(256\times256\) (20 images)
+et \(352\times240\) (20 images).
+
+Pillow décode les 180 JPEG en RGB. Les trois canaux sont identiques dans
+179 fichiers. Après conversion en niveaux de gris, chaque image présente
+entre 25 et 34 niveaux distincts. La médiane des proportions de pixels
+d'intensité comprise entre 1 et 254 vaut \(3{,}0\,\%\).
+\texttt{bell-10.jpg}, seul fichier dont les canaux diffèrent, atteint
+\(61{,}5\,\%\) de niveaux intermédiaires.
+
+Au seuil 128, le premier plan représente entre \(7{,}3\,\%\) et
+\(70{,}8\,\%\) des pixels, avec une médiane de \(28{,}4\,\%\).
+En connexité à huit voisins, 176 masques présentent une composante et
+quatre en présentent deux. Dans la composante principale, l'analyse
+détecte au moins un trou dans 33 images. Pour 52 images, le centroïde de
+cette composante se trouve à plus d'un dixième de la dimension du cadre
+par rapport à son centre sur au moins un axe. Les orientations observées
+s'étendent de l'horizontale à la quasi-verticale et aux positions obliques.
+Enfin, 48 silhouettes touchent un bord du cadre source.
+
+\resultfigure{1}{plots/formes_distributions.png}
+  {Occupation du premier plan, niveaux intermédiaires et position du centroïde.}
+  {fig:exploration}
+\FloatBarrier

@@ -1,0 +1,99 @@
+\reportneedspace{8\baselineskip}
+\section{Extraction des caractéristiques}
+\subsection{Descripteurs de forme et de contour}
+\label{sec:forme}
+Soit \(M(x,y)\in\{0,1\}\) l'indicatrice du premier plan, de superficie
+\(S=\sum_{x,y}M(x,y)\). Les dimensions \(w,h\) sont celles de sa boîte
+englobante serrée, hors marge. Le périmètre numérique \(P\) compte les
+côtés unitaires des pixels blancs adjacents au fond, y compris autour
+des trous. NumPy calcule les trois premières mesures. OpenCV calcule les
+moments sur le masque par \texttt{moments} en mode binaire puis
+\texttt{HuMoments} \cite{opencvshape}.
+
+\begin{table}[htbp]
+\centering
+\caption{Mesures du bloc de forme et de contour, dans l'ordre du vecteur brut.}
+\label{tab:forme}
+\begin{tabularx}{\linewidth}{l l X}
+\toprule
+Descripteur & Formule & Interprétation \\
+\midrule
+Aire normalisée & \(S/(wh)\) & Occupation de la boîte englobante. \\
+Périmètre normalisé & \(P/\sqrt{S}\) & Longueur du contour rapportée à une échelle linéaire de la forme. \\
+Circularité & \(4\pi S/P^2\) & Compacité au sens du périmètre numérique. \\
+Moments de Hu & \(H_1,\ldots,H_7\) & Répartition spatiale globale du premier plan. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Pour \(S>0\), le centroïde vaut
+\(\bar x=S^{-1}\sum_{x,y}xM(x,y)\) et
+\(\bar y=S^{-1}\sum_{x,y}yM(x,y)\). Les moments centraux et normalisés sont
+\[
+  \mu_{pq}=\sum_{x,y}(x-\bar x)^p(y-\bar y)^q M(x,y),
+  \qquad \eta_{pq}=\frac{\mu_{pq}}{\mu_{00}^{1+(p+q)/2}},
+  \qquad \mu_{00}=S .
+\]
+Pour écrire les sept polynômes de Hu \cite{hu1962}, posons
+\(a=\eta_{30}+\eta_{12}\), \(b=\eta_{21}+\eta_{03}\),
+\(c=\eta_{30}-3\eta_{12}\) et \(d=3\eta_{21}-\eta_{03}\).
+\begin{align*}
+H_1 &= \eta_{20}+\eta_{02},\\
+H_2 &= (\eta_{20}-\eta_{02})^2+4\eta_{11}^2,\\
+H_3 &= c^2+d^2,\\
+H_4 &= a^2+b^2,\\
+H_5 &= ca(a^2-3b^2)+db(3a^2-b^2),\\
+H_6 &= (\eta_{20}-\eta_{02})(a^2-b^2)+4\eta_{11}ab,\\
+H_7 &= da(a^2-3b^2)-cb(3a^2-b^2).
+\end{align*}
+Dans le modèle continu, ces moments sont invariants aux translations, aux
+rotations et aux changements d'échelle uniformes. Une réflexion peut
+inverser le signe de \(H_7\). La discrétisation limite ces propriétés.
+L'aire normalisée varie avec l'orientation de la boîte, et le
+périmètre par côtés de pixels dépend de la grille. Les contours colorés
+de la figure~\ref{fig:contours} illustrent les limites des objets
+et sont tracés avec OpenCV. La mesure \(P\) se calcule, elle, par comptage
+des côtés exposés.
+
+\subsection{Descripteurs de squelette}
+\label{sec:squelette}
+L'amincissement de Zhang et Suen \cite{zhang1984}, utilisé via
+\texttt{cv2.ximgproc.thinning}, extrait un squelette du masque. Le module
+\path{src/skeleton_descriptors.py} construit ensuite un graphe non orienté
+\(G=(V,E)\). Chaque pixel squelettique est un sommet, relié à ses voisins
+orthogonaux par une arête de poids \(1\) et à ses voisins diagonaux par une
+arête de poids \(\sqrt{2}\), à condition qu'aucun des deux pixels
+intermédiaires orthogonaux ne soit présent. Cette convention retire
+les raccourcis diagonaux lorsqu'un parcours orthogonal existe.
+
+Les pixels de degré au moins trois sont regroupés en connexité 8 dans l'image, et chaque groupe \(J_j\) compte pour un seul branchement. Une
+branche suit un chemin maximal entre extrémités ou groupes de
+branchement, à travers des sommets de degré deux, et un cycle isolé compte
+pour une branche. Les arêtes internes à un même groupe sont prises en
+compte dans la longueur totale et écartées du calcul des longueurs de
+branche. Un pixel isolé a une longueur nulle et n'est pas une extrémité.
+
+\begin{table}[htbp]
+\centering
+\caption{Mesures du bloc de squelette, dans l'ordre du vecteur brut.}
+\label{tab:squelette}
+\begin{tabularx}{\linewidth}{l l X}
+\toprule
+Descripteur & Formule & Interprétation \\
+\midrule
+Longueur totale & \(\sum_{e\in E}w(e)\) & Étendue cumulée, en pixels. \\
+Extrémités & \(\lvert\{v\in V:\deg(v)=1\}\rvert\) & Nombre de terminaisons. \\
+Branchements & \(\lvert\{J_j\}\rvert\) & Nombre de groupes de jonction. \\
+Longueur moyenne & \(k^{-1}\sum_{i=1}^{k}\ell_i\) & Taille moyenne des \(k\) branches, en pixels. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Si \(k=0\), la longueur moyenne vaut zéro. Les longueurs dépendent de
+la résolution en pixels. Des irrégularités du contour peuvent créer
+de nouvelles ramifications, même après le regroupement des jonctions.
+
+\resultfigure{1}{plots/contours_squelettes.png}
+  {Contours, en orange, et squelettes, en cyan, sur cinq silhouettes prétraitées.}
+  {fig:contours}
+\FloatBarrier

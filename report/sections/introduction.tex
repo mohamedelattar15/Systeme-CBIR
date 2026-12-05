@@ -1,0 +1,17 @@
+\section{Introduction et problématique}
+La recherche d'images par le contenu (\emph{Content-Based Image Retrieval},
+CBIR) ordonne les images d'une collection selon la proximité de leurs
+représentations visuelles avec celle d'une requête \cite{smeulders2000}.
+Sur \texttt{Formes/}, le système compare les silhouettes à partir de
+mesures géométriques, morphologiques et topologiques calculées sur des
+masques binaires. Les descripteurs de forme et de contour résument
+l'occupation du plan, la compacité et la répartition des pixels. Le
+squelette décrit l'organisation interne de la silhouette par la longueur
+de ses branches, ses extrémités et ses jonctions. Deux silhouettes de
+compacité proche peuvent ainsi présenter des ramifications différentes.
+
+Les mesures de squelette améliorent-elles le classement obtenu avec la
+forme et le contour seuls ? L'évaluation compare le bloc de forme (A),
+le bloc de squelette (B) et leur fusion (C) avec deux distances et à
+trois profondeurs de classement, puis examine les cinq premiers
+résultats de cinq requêtes.

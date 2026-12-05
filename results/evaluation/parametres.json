@@ -1,0 +1,44 @@
+{
+  "index": "results/features/descripteurs_formes.npz",
+  "categories": {
+    "apple": 20,
+    "bat": 20,
+    "bell": 20,
+    "bird": 20,
+    "camel": 19,
+    "car": 1,
+    "carriage": 20,
+    "children": 20,
+    "chopper": 20,
+    "classic": 20
+  },
+  "k": [
+    5,
+    10,
+    15
+  ],
+  "qualitative_k": 5,
+  "metrics": [
+    "euclidean",
+    "manhattan"
+  ],
+  "representations": [
+    "A",
+    "B",
+    "C"
+  ],
+  "alpha": 0.5,
+  "fusion": "alpha * dA / pA**s + (1-alpha) * dB / pB**s",
+  "dimension_exponent": {
+    "euclidean": 0.5,
+    "manhattan": 1
+  },
+  "normalization": "fixed archive statistics fitted on all indexed images; signed log Hu before z-score",
+  "relevance": "same filename prefix, excluding the query",
+  "singleton": "retained among candidates and in qualitative rankings, omitted from metric averages",
+  "excluded_queries": [
+    "car-01.jpg"
+  ],
+  "tie_break": "filename ascending",
+  "averaging": "arithmetic mean over eligible queries; AP computed over the full ranking"
+}

@@ -1,0 +1,85 @@
+\section{Représentation des images et recherche par similarité}
+\subsection{Construction et standardisation des vecteurs}
+\label{sec:normalisation}
+Le module \path{src/feature_extraction.py} enregistre l'index
+\path{descripteurs_formes.npz} dans le dossier \path{results/features/}.
+Les 180 lignes sont
+associées aux noms de fichiers dans l'ordre lexicographique. Le bloc A
+contient dix coordonnées, dont les sept moments de Hu. Le bloc B
+contient quatre coordonnées. L'archive contient leurs valeurs brutes,
+leurs coordonnées standardisées et le vecteur \(C=[A\mid B]\) de
+quatorze coordonnées.
+
+\reportneedspace{10\baselineskip}
+Avant la standardisation, les moments de Hu sont transformés par
+\[
+  g(x)=\operatorname{sgn}(x)\log_{10}\!\left(1+\frac{|x|}{10^{-16}}\right).
+\]
+Cette transformation comprime les ordres de grandeur, préserve le signe
+et envoie zéro sur zéro. Pour chaque colonne, après transformation le
+cas échéant, la coordonnée vaut \(z=(x-\mu)/s\), avec \(\mu\) la moyenne
+et \(s\) l'écart-type de population calculés sur les 180 images.
+Si l'écart-type est nul, \(s=1\). Les moyennes, les diviseurs et la
+constante de transformation sont enregistrés pour les requêtes externes.
+
+Le prétraitement signale une image dépourvue de premier plan. Si
+l'extracteur reçoit directement un masque vide, il renvoie deux
+vecteurs bruts nuls. Les entrées et les sorties non finies sont rejetées
+aux étapes de calcul ou de chargement concernées.
+
+\subsection{Conception du moteur CBIR}
+Le moteur \path{src/retrieval.py} charge l'index et associe chaque
+nom de fichier à une ligne. Pour une requête indexée, il réutilise
+les coordonnées stockées et retire cette image des candidats. Pour
+une image externe, il réutilise le pipeline de la
+section~\ref{sec:pretraitement}, puis applique les paramètres de la
+section~\ref{sec:normalisation}. Un fichier externe de même nom qu'une
+image du corpus est traité comme une requête distincte.
+Le moteur compare exhaustivement la requête aux candidats, classe
+les distances dans l'ordre croissant, départage les égalités par nom
+et affiche les \(K\) premiers résultats avec leurs distances.
+
+\subsection{Distances et stratégie de fusion}
+\label{sec:fusion}
+A et B utilisent chacun la distance choisie sur leur seul bloc
+standardisé. Pour C, le moteur attribue le même poids aux deux
+distances de bloc après correction dimensionnelle. Le coefficient
+\(\alpha=0{,}5\) s'applique aussi bien à la fusion euclidienne qu'à
+la fusion Manhattan. Soit \(p\) la
+dimension d'un bloc et \(\Delta_i\) l'écart entre une coordonnée de la
+requête et celle d'un candidat.
+
+\begin{table}[htbp]
+\centering
+\caption{Distances utilisées seules et contributions par bloc dans la fusion.}
+\label{tab:distances}
+\begin{tabularx}{\linewidth}{l l l X}
+\toprule
+Distance & Formule \(d\) & Contribution \(d/p^s\) & Interprétation \\
+\midrule
+Euclidienne & \(\sqrt{\sum_i\Delta_i^2}\) & \(d/\sqrt p\) & Racine de l'écart quadratique moyen. \\
+Manhattan & \(\sum_i|\Delta_i|\) & \(d/p\) & Écart absolu moyen. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Soient \(\Delta_{A,i}\) et \(\Delta_{B,j}\) les écarts standardisés dans
+les deux blocs. Le moteur calcule séparément les deux formes de fusion :
+\begin{align}
+D_{C,\mathrm{Euc}}
+  &= \alpha\sqrt{\frac{1}{10}\sum_{i=1}^{10}\Delta_{A,i}^2}
+   +(1-\alpha)\sqrt{\frac{1}{4}\sum_{j=1}^{4}\Delta_{B,j}^2},
+   \label{eq:fusion-euc}\\
+D_{C,\mathrm{Man}}
+  &= \frac{\alpha}{10}\sum_{i=1}^{10}|\Delta_{A,i}|
+   +\frac{1-\alpha}{4}\sum_{j=1}^{4}|\Delta_{B,j}|.
+   \label{eq:fusion-man}
+\end{align}
+Dans l'équation~\eqref{eq:fusion-euc}, diviser la norme de chaque bloc
+par la racine de sa dimension revient à prendre la racine de l'écart
+quadratique moyen. Dans l'équation~\eqref{eq:fusion-man}, diviser par
+la dimension donne l'écart absolu moyen. Ainsi, à écart moyen égal
+selon la distance choisie, les deux blocs contribuent à parts égales
+pour \(\alpha=0{,}5\). Le vecteur concaténé stocké dans l'archive
+conserve les 14 coordonnées. Le classement utilise les deux
+contributions calculées séparément.

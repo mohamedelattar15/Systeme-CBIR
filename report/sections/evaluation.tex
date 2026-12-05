@@ -1,0 +1,59 @@
+\reportneedspace{8\baselineskip}
+\section{Protocole expérimental et métriques}
+\label{sec:protocole}
+Le moteur compare chaque image aux 179 autres dans un index fixe.
+Les trois représentations et les deux distances donnent ainsi
+1\,080 classements complets. Après examen visuel des groupes, le
+protocole retient comme pertinents les voisins dont le nom partage le
+préfixe de la requête. Une requête \texttt{camel} a donc 18 voisins
+pertinents, tandis qu'une requête des autres groupes évaluables en a 19.
+
+Puisque \texttt{car-01.jpg} est le seul fichier de préfixe \texttt{car},
+sa requête ne compte aucun voisin pertinent. Elle figure dans les
+classements et dans l'analyse qualitative. Comme candidate, l'image
+reste accessible aux autres requêtes. Les moyennes quantitatives
+accordent le même poids à chacune des 179 requêtes évaluables.
+
+Soit \(r_i(q)\in\{0,1\}\) l'indicatrice de pertinence au rang \(i\),
+\(R_q\) le nombre total de voisins pertinents et
+\(T_K(q)=\sum_{i=1}^{K}r_i(q)\).
+Pour \(K\in\{5,10,15\}\), les métriques sont calculées par requête :
+\[
+\operatorname{Precision}_q@K=\frac{T_K(q)}{K},\qquad
+\operatorname{Recall}_q@K=\frac{T_K(q)}{R_q},\qquad
+\operatorname{F1}_q@K=\frac{2T_K(q)}{K+R_q}.
+\]
+Pour les requêtes évaluables \(\mathcal Q\), la précision moyenne
+par requête (AP) utilise le classement complet :
+\[
+\operatorname{AP}(q)=\frac{1}{R_q}\sum_{i=1}^{179}
+  r_i(q)\,\frac{T_i(q)}{i},
+\qquad
+\operatorname{mAP}=\frac{1}{|\mathcal Q|}\sum_{q\in\mathcal Q}\operatorname{AP}(q).
+\]
+La mAP est identique pour les trois valeurs de \(K\) puisqu'elle porte
+sur le classement complet. Les scores décrivent la recherche dans
+le corpus fixe, dont toutes les images, y compris les requêtes,
+servent à ajuster la standardisation. Le transfert vers une
+collection externe reste à évaluer.
+
+\subsection{Reproductibilité et tests}
+Les commandes suivantes s'exécutent depuis la racine avec le lanceur
+Python de Windows. Le calcul des descripteurs utilise NumPy et OpenCV
+avec le module \texttt{ximgproc}. Pillow, SciPy et Matplotlib sont
+utilisés pour les images, le prétraitement ou les figures.
+\begin{small}
+\begin{verbatim}
+py -3.13 -B -m src.feature_extraction
+py -3.13 -B -m src.feature_analysis
+py -3.13 -B -m src.retrieval apple-1.jpg --representation C --metric manhattan -k 5
+py -3.13 -B -m src.evaluation
+py -3.13 -B -m unittest discover -s tests -v
+\end{verbatim}
+\end{small}
+Les 19 tests ont réussi. Ils couvrent notamment la conservation des
+pixels après seuillage, les cas élémentaires des descripteurs, les
+distances, la fusion, l'exclusion de la requête, le départage des
+égalités et le calcul des métriques. Les exports ont été vérifiés sur
+les 1\,080 classements de 179 voisins et les 3\,240 lignes de métriques,
+dont 18 lignes marquées comme non évaluables pour \texttt{car-01.jpg}.
