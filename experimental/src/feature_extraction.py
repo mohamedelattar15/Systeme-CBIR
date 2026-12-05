@@ -1,6 +1,7 @@
 """Export filename-aligned CBIR vectors with python -m src.feature_extraction."""
 
 from pathlib import Path
+from typing import BinaryIO
 
 import cv2
 import numpy as np
@@ -79,24 +80,21 @@ def plot_examples(dataset: Path, destination: Path) -> None:
     plt.close(fig)
 
 
-def main() -> None:
-    root = Path(__file__).resolve().parents[1]
-    dataset = root / "dataset" / "Formes"
-    paths = sorted(dataset.glob("*.jpg"))
+def build_archive(paths, archive: Path | BinaryIO, *, on_image=None):
+    """Extract and standardize the dataset, then write the requested index."""
     if not paths:
-        raise ValueError(f"No JPEG images found in {dataset}")
-    raw_shape, raw_skeleton = map(np.stack, zip(*(
-        extract_features(preprocess_image(path).mask) for path in paths
-    )))
+        raise ValueError("No JPEG images supplied")
+    features_by_image = []
+    for count, path in enumerate(paths, 1):
+        features_by_image.append(extract_features(preprocess_image(path).mask))
+        if on_image is not None:
+            on_image(count)
+    raw_shape, raw_skeleton = map(np.stack, zip(*features_by_image))
     shape_vectors, shape_mean, shape_scale = standardize(transform_hu(raw_shape))
     skeleton_vectors, skeleton_mean, skeleton_scale = standardize(raw_skeleton)
 
-    features = root / "results" / "features"
-    plots = root / "results" / "plots"
-    features.mkdir(parents=True, exist_ok=True)
-    plots.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(
-        features / "descripteurs_formes.npz",
+        archive,
         filenames=np.array([path.name for path in paths]),
         shape_names=np.array(SHAPE_NAMES), skeleton_names=np.array(SKELETON_NAMES),
         A_raw=raw_shape, B_raw=raw_skeleton, A=shape_vectors, B=skeleton_vectors,
@@ -104,9 +102,23 @@ def main() -> None:
         shape_mean=shape_mean, shape_scale=shape_scale,
         skeleton_mean=skeleton_mean, skeleton_scale=skeleton_scale, hu_scale=HU_SCALE,
     )
+    return raw_shape, raw_skeleton
+
+
+def main() -> None:
+    root = Path(__file__).resolve().parents[1]
+    dataset = root / "dataset" / "Formes"
+    paths = sorted(dataset.glob("*.jpg"))
+    if not paths:
+        raise ValueError(f"No JPEG images found in {dataset}")
+    features = root / "results" / "features"
+    plots = root / "results" / "plots"
+    features.mkdir(parents=True, exist_ok=True)
+    plots.mkdir(parents=True, exist_ok=True)
+    raw_shape, raw_skeleton = build_archive(paths, features / "descripteurs_formes.npz")
     plot_examples(dataset, plots / "contours_squelettes.png")
-    print(f"{len(paths)} images: A={shape_vectors.shape}, B={skeleton_vectors.shape}, "
-          f"C=({len(paths)}, {shape_vectors.shape[1] + skeleton_vectors.shape[1]})")
+    print(f"{len(paths)} images: A={raw_shape.shape}, B={raw_skeleton.shape}, "
+          f"C=({len(paths)}, {raw_shape.shape[1] + raw_skeleton.shape[1]})")
     indices = {path.name: index for index, path in enumerate(paths)}
     for name in EXAMPLES:
         index = indices[name]

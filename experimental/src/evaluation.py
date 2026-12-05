@@ -45,12 +45,10 @@ def save_csv(path: Path, header, rows) -> None:
 
 
 def plot_examples(index, ranked_examples, output):
-    for query in EXAMPLES:
-        fig, axes = plt.subplots(6, 6, figsize=(13, 10), layout="constrained")
-        for row, (metric, representation) in enumerate(
-            (metric, representation) for metric in METRICS for representation in REPRESENTATIONS
-        ):
-            matches = ranked_examples[(query, metric, representation)]
+    for query, rankings in ranked_examples.items():
+        fig, axes = plt.subplots(len(rankings), 6, squeeze=False,
+                                 figsize=(13, max(3, len(rankings) * 10 / 6)), layout="constrained")
+        for row, ((metric, representation), matches) in enumerate(rankings.items()):
             for column, filename in enumerate([query, *(match.filename for match in matches)]):
                 axis = axes[row, column]
                 with Image.open(index.dataset / filename) as image:
@@ -69,30 +67,32 @@ def plot_examples(index, ranked_examples, output):
         plt.close(fig)
 
 
-def plot_comparison(summary, destination):
+def plot_comparison(summary, destination, ks=KS):
     fig, axes = plt.subplots(2, 2, figsize=(10, 7), layout="constrained")
     for axis, label, column in zip(axes.flat, ("Precision@K", "Recall@K", "F1@K", "mAP"), range(4, 8)):
         for metric in METRICS:
             for representation in REPRESENTATIONS:
                 rows = [row for row in summary if row[:2] == (metric, representation)]
+                if not rows:
+                    continue
                 if column == 7:
                     rows = rows[:1]
                     axis.scatter([f"{representation}\n{metric}"], [rows[0][column]])
                 else:
-                    axis.plot(KS, [row[column] for row in rows], marker="o",
+                    axis.plot(ks, [row[column] for row in rows], marker="o",
                               label=f"{representation} · {metric}")
         axis.set(title=label, ylim=(0, 1))
         if column != 7:
-            axis.set_xticks(KS, labels=KS)
+            axis.set_xticks(ks, labels=ks)
     axes.flat[0].legend(fontsize=8)
     fig.savefig(destination, dpi=150)
     plt.close(fig)
 
 
-def main() -> None:
-    output = ROOT / "results" / "evaluation"
+def evaluate(index, output: Path, *, ks=KS, metrics=METRICS, representations=REPRESENTATIONS,
+             alpha=ALPHA, on_query=None, on_artifacts=None, index_name=None):
+    ks = tuple(sorted(ks))
     output.mkdir(parents=True, exist_ok=True)
-    index = ImageIndex()
     labels = {name: category(name) for name in index.filenames}
     counts = Counter(labels.values())
     runs = defaultdict(list)
@@ -102,21 +102,21 @@ def main() -> None:
     with gzip.open(output / "classements.csv.gz", "wt", newline="", encoding="utf-8") as file:
         writer = csv.writer(file)
         writer.writerow(("query", "metric", "representation", "rank", "filename", "distance", "relevant"))
-        for query in index.filenames:
+        for count, query in enumerate(index.filenames, 1):
             label = labels[query]
             relevant_count = counts[label] - 1
-            for metric in METRICS:
-                for representation in REPRESENTATIONS:
+            for metric in metrics:
+                for representation in representations:
                     matches = index.search(index.dataset / query, representation, metric,
-                                           len(index.filenames) - 1, ALPHA)
+                                           len(index.filenames) - 1, alpha)
                     relevance = [labels[match.filename] == label for match in matches]
                     writer.writerows(
                         (query, metric, representation, rank, match.filename, match.distance, int(relevant))
                         for rank, (match, relevant) in enumerate(zip(matches, relevance), 1)
                     )
                     if query in EXAMPLES:
-                        examples[(query, metric, representation)] = matches[:5]
-                    for k in KS:
+                        examples.setdefault(query, {})[(metric, representation)] = matches[:5]
+                    for k in ks:
                         prefix = (query, label, metric, representation, k, relevant_count)
                         if not relevant_count:
                             per_query.append((*prefix, "singleton", "", "", "", ""))
@@ -126,6 +126,11 @@ def main() -> None:
                         runs[(metric, representation, k)].append(values)
                         runs_by_category[(label, metric, representation, k)].append(values)
 
+            if on_query is not None:
+                on_query(count)
+
+    if on_artifacts is not None:
+        on_artifacts()
     summary = [(*key, len(values), *np.mean(values, axis=0)) for key, values in sorted(runs.items())]
     group_summary = [(*key, len(values), *np.mean(values, axis=0))
                      for key, values in sorted(runs_by_category.items())]
@@ -136,9 +141,9 @@ def main() -> None:
              ("query", "category", "metric", "representation", "k", "relevant_count", "status",
               *METRIC_FIELDS), per_query)
     parameters = {
-        "index": ARCHIVE.relative_to(ROOT).as_posix(), "categories": dict(counts),
-        "k": KS, "qualitative_k": 5, "metrics": METRICS, "representations": REPRESENTATIONS,
-        "alpha": ALPHA, "fusion": "alpha * dA / pA**s + (1-alpha) * dB / pB**s",
+        "index": index_name or ARCHIVE.relative_to(ROOT).as_posix(), "categories": dict(counts),
+        "k": ks, "qualitative_k": 5, "metrics": metrics, "representations": representations,
+        "alpha": alpha, "fusion": "alpha * dA / pA**s + (1-alpha) * dB / pB**s",
         "dimension_exponent": {"euclidean": .5, "manhattan": 1},
         "normalization": "fixed archive statistics fitted on all indexed images; signed log Hu before z-score",
         "relevance": "same filename prefix, excluding the query",
@@ -149,7 +154,12 @@ def main() -> None:
     }
     (output / "parametres.json").write_text(json.dumps(parameters, indent=2) + "\n", encoding="utf-8")
     plot_examples(index, examples, output)
-    plot_comparison(summary, output / "comparaison.png")
+    plot_comparison(summary, output / "comparaison.png", ks)
+    return summary, group_summary, examples
+
+
+def main() -> None:
+    summary, _, _ = evaluate(ImageIndex(), ROOT / "results" / "evaluation")
     for metric, representation, k, count, precision, recall, f1, mean_ap in summary:
         print(f"{metric:10s} {representation} K={k:2d} n={count} "
               f"P={precision:.4f} R={recall:.4f} F1={f1:.4f} mAP={mean_ap:.4f}")
