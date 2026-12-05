@@ -1,5 +1,40 @@
 # Devoir individuel — Système CBIR basé sur les descripteurs de forme et de squelette
 
+## Interface Web facultative
+
+Depuis la racine du projet, installe les dépendances Python de l’API, puis lance le serveur.
+
+```powershell
+py -3.13 -m pip install -r backend/requirements.txt
+py -3.13 -B -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
+```
+
+Dans un deuxième terminal, avec Node.js et npm installés, lance le frontend.
+
+```powershell
+Set-Location frontend
+npm.cmd ci
+npm.cmd run dev
+```
+
+Ouvre [l’interface locale](http://127.0.0.1:5173). Le proxy Vite transmet les requêtes `/api` au serveur Python. Pour vérifier le build du frontend, exécute `npm.cmd run build` depuis `frontend/`. La documentation interactive de l’API est accessible sur [FastAPI](http://127.0.0.1:8000/docs) pendant l’exécution du serveur.
+
+La recherche accepte une image du corpus ou un fichier JPEG ou PNG de 10 Mio et 4 millions de pixels maximum. Lorsqu’un fichier est importé, il est traité comme une requête externe, même si son nom correspond à une image du corpus. L’évaluation affiche les valeurs archivées. Les deux serveurs sont configurés pour une démonstration locale.
+
+La CLI fonctionne indépendamment de l’application Web. Depuis la racine, tu peux toujours lancer une recherche et les tests du moteur avec les commandes suivantes.
+
+```powershell
+py -3.13 -B -m src.retrieval apple-1.jpg --representation C --metric manhattan -k 5
+py -3.13 -B -m unittest discover -s tests -v
+```
+
+Pour lancer aussi les tests d’intégration de l’API, installe leurs dépendances et exécute la suite dédiée.
+
+```powershell
+py -3.13 -m pip install -r backend/requirements-dev.txt
+py -3.13 -B -m unittest discover -s backend/tests -v
+```
+
 **Enseignant :** M'hamed AIT KBIR  
 **Note :** 20 points  
 **Date de publication :** 30 novembre  
