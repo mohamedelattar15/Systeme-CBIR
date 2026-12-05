@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from PIL import Image
 
-from src.feature_extraction import HU_SCALE, transform_hu
+from .feature_extraction import HU_SCALE, transform_hu
 
 ROOT = Path(__file__).resolve().parents[1]
 DATASET = ROOT / "dataset" / "Formes"

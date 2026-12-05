@@ -6,8 +6,8 @@ from pathlib import Path
 
 import numpy as np
 
-from src.feature_extraction import HU_SCALE, extract_features, transform_hu
-from src.preprocessing import preprocess_image
+from .feature_extraction import HU_SCALE, extract_features, transform_hu
+from .preprocessing import preprocess_image
 
 ROOT = Path(__file__).resolve().parents[1]
 DATASET = ROOT / "dataset" / "Formes"

@@ -8,8 +8,8 @@ from uuid import uuid4
 
 from PIL import Image
 
-from backend.app.schemas import EvaluationResponse
-from src.retrieval import ROOT, ImageIndex
+from .schemas import EvaluationResponse
+from experimental.src.retrieval import ROOT, ImageIndex
 
 MAX_BYTES = 10 * 1024 * 1024
 MAX_PIXELS = 4_000_000

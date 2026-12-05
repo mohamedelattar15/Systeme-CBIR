@@ -8,9 +8,9 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import ValidationError
 
-from backend.app.schemas import CorpusImage, EvaluationResponse, HealthResponse, SearchParams, SearchResponse
-from backend.app.services import ALPHA, MAX_BYTES, ApiError, image_url, indexed_path, load_evaluation, search_upload
-from src.retrieval import ARCHIVE, DATASET, ROOT, ImageIndex
+from .schemas import CorpusImage, EvaluationResponse, HealthResponse, SearchParams, SearchResponse
+from .services import ALPHA, MAX_BYTES, ApiError, image_url, indexed_path, load_evaluation, search_upload
+from experimental.src.retrieval import ARCHIVE, DATASET, ROOT, ImageIndex
 
 logger = logging.getLogger(__name__)
 

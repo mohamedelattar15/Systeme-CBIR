@@ -11,8 +11,8 @@ from unittest.mock import patch
 from fastapi.testclient import TestClient
 from PIL import Image
 
-from backend.app.main import create_app
-from src.retrieval import DATASET, ROOT
+from app.backend.app.main import create_app
+from experimental.src.retrieval import DATASET, ROOT
 
 
 class WebTests(TestCase):
@@ -93,7 +93,7 @@ class WebTests(TestCase):
             paths.append(path)
             raise RuntimeError("private detail")
 
-        with self.assertLogs("backend.app.main", level="ERROR"), patch.object(self.app.state.index, "search", side_effect=fail):
+        with self.assertLogs("app.backend.app.main", level="ERROR"), patch.object(self.app.state.index, "search", side_effect=fail):
             response = self.client.post("/api/search", files={
                 "image": ("apple-1.jpg", (DATASET / "apple-1.jpg").read_bytes()),
             })
@@ -103,7 +103,7 @@ class WebTests(TestCase):
         self.assertFalse(paths[0].parent.exists())
 
     def test_missing_index_reports_unavailable_without_exposing_path(self):
-        with TemporaryDirectory() as directory, self.assertLogs("backend.app.main", level="ERROR"):
+        with TemporaryDirectory() as directory, self.assertLogs("app.backend.app.main", level="ERROR"):
             archive = Path(directory) / "private-index.npz"
             app = create_app(archive=archive)
             with TestClient(app) as client:

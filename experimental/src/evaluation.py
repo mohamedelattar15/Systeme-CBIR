@@ -12,9 +12,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 from PIL import Image
 
-from src.feature_analysis import category
-from src.feature_extraction import EXAMPLES
-from src.retrieval import ARCHIVE, METRICS, REPRESENTATIONS, ROOT, ImageIndex
+from .feature_analysis import category
+from .feature_extraction import EXAMPLES
+from .retrieval import ARCHIVE, METRICS, REPRESENTATIONS, ROOT, ImageIndex
 
 KS = (5, 10, 15)
 ALPHA = .5

@@ -5,9 +5,9 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-from src import shape_descriptors as shape
-from src import skeleton_descriptors as skeleton
-from src.preprocessing import preprocess_image
+from . import shape_descriptors as shape
+from . import skeleton_descriptors as skeleton
+from .preprocessing import preprocess_image
 
 SHAPE_NAMES = ("normalized_area", "normalized_perimeter", "circularity",
                *(f"hu_{index}" for index in range(1, 8)))
