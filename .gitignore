@@ -5,9 +5,8 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 
-# Local Web builds and dependencies
-/app/frontend/node_modules/
-/app/frontend/dist/
+# Local Web application
+/app/
 
 # LaTeX build intermediates
 /experimental/report/*.aux
