@@ -1,6 +1,6 @@
 \reportneedspace{8\baselineskip}
-\section{Extraction des caractéristiques}
-\subsection{Descripteurs de forme et de contour}
+\subsection{Extraction des caractéristiques}
+\subsubsection{Descripteurs de forme et de contour}
 \label{sec:forme}
 Soit \(M(x,y)\in\{0,1\}\) l'indicatrice du premier plan, de superficie
 \(S=\sum_{x,y}M(x,y)\). Les dimensions \(w,h\) sont celles de sa boîte
@@ -55,7 +55,7 @@ de la figure~\ref{fig:contours} illustrent les limites des objets
 et sont tracés avec OpenCV. La mesure \(P\) se calcule, elle, par comptage
 des côtés exposés.
 
-\subsection{Descripteurs de squelette}
+\subsubsection{Descripteurs de squelette}
 \label{sec:squelette}
 L'amincissement de Zhang et Suen \cite{zhang1984}, utilisé via
 \texttt{cv2.ximgproc.thinning}, extrait un squelette du masque. Le module

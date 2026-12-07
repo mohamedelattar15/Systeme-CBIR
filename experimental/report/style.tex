@@ -22,7 +22,7 @@
 \renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
   {-2ex plus -.5ex minus -.2ex}{.65ex plus .15ex}%
   {\normalfont\large\sffamily\bfseries\color{reportnavy}}}
-\renewcommand{\@makecaption}[2]{%
+\newcommand{\reportmakecaption}[2]{%
   \vskip\abovecaptionskip
   \sbox\@tempboxa{\small\textbf{#1}\enspace #2}%
   \ifdim\wd\@tempboxa>\hsize
@@ -31,6 +31,7 @@
     \hb@xt@\hsize{\hfil\box\@tempboxa\hfil}%
   \fi
   \vskip\belowcaptionskip}
+\AddToHook{begindocument/end}{\let\@makecaption\reportmakecaption}
 \newcommand{\ps@report}{%
   \let\@mkboth\@gobbletwo
   \def\@oddhead{\small\sffamily\color{reportmuted}%

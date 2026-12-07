@@ -1,0 +1,128 @@
+\section{Application Web}
+\label{sec:application}
+
+\subsection{Architecture et accès aux données}
+L'interface React et TypeScript, située dans \path{app/frontend/},
+transmet ses requêtes HTTP à l'API FastAPI de \path{app/backend/}.
+L'API réutilise le moteur Python de \path{experimental/src/} et charge
+l'index de recherche au démarrage. L'interface présente les classements
+et les métriques renvoyés par le serveur. Elle interroge aussi l'API pour
+suivre les expériences en cours.
+
+La figure~\ref{fig:architecture-web} distingue trois usages de ces
+composants. La recherche calcule un classement pour une requête.
+L'onglet Évaluation consulte les résultats archivés.
+L'onglet Expériences relance le protocole avec la configuration choisie
+et conserve les résultats de chaque exécution.
+
+\input{\reportbase figures/architecture_web.tex}
+
+\subsection{Recherche et inspection de la silhouette}
+L'utilisateur sélectionne une image du corpus ou importe un JPEG ou un
+PNG. Le serveur contrôle le format, la taille et les dimensions du
+fichier importé. Il réutilise les paramètres de standardisation du
+corpus pour cette requête externe. Lorsqu'une image est sélectionnée
+dans le corpus, le moteur reprend son vecteur indexé et l'exclut de
+son propre classement.
+
+La recherche accepte les représentations A, B et C, les deux distances
+étudiées et les profondeurs 5, 10 et 15. Une option compare A, B et C
+avec la même image, la même distance et le même \(K\). Les images
+communes à plusieurs classements portent aussi leurs rangs dans les
+autres listes. L'analyse de la silhouette présente l'image originale,
+le masque, le contour et le squelette. La figure~\ref{fig:web-recherche}
+montre ces vues pour une requête du corpus, avec les paramètres et
+le résumé du classement affichés par l'interface.
+
+\clearpage
+\resultfigure[!htb]{.84}{application/recherche.png}
+  {Page Recherche après une requête sur \texttt{apple-1.jpg}, avec la représentation C, la distance euclidienne et cinq résultats demandés.}
+  {fig:web-recherche}
+
+La figure~\ref{fig:web-classements} montre le classement de la même
+pomme avec la distance de Manhattan pour chacun des trois blocs.
+
+\resultfigure[!htb]{1}{application/recherche_classements.png}
+  {Recherche comparative pour \texttt{apple-1.jpg} : cinq résultats par bloc et rangs des images communes.}
+  {fig:web-classements}
+
+\clearpage
+\subsection{Consultation de l'évaluation archivée}
+L'onglet Évaluation affiche les scores agrégés et les paramètres du
+protocole fournis par l'API. Le serveur lit ces fichiers dans
+\path{experimental/results/evaluation/} au démarrage. Le sélecteur de
+\(K\) filtre les lignes archivées. Pour chaque combinaison, les trois
+profondeurs se rapportent aux mêmes classements complets et à la même
+mAP. Les chiffres du chapitre expérimental proviennent de ces archives.
+La figure~\ref{fig:web-evaluation} présente les graphiques et le tableau
+des résultats archivés à \(K=5\).
+
+\begingroup
+\renewcommand{\reportfigureheight}{.73\textheight}
+\resultfigure[!htb]{1}{application/evaluation_archivee.png}
+  {Évaluation archivée : graphiques et tableau filtrés à \(K=5\).}
+  {fig:web-evaluation}
+\endgroup
+
+\clearpage
+\subsection{Exécution et comparaison des expériences}
+Une expérience indique les blocs, les distances, les valeurs de \(K\)
+et le poids \(\alpha\) de la fusion. L'utilisateur peut forcer la
+réextraction des descripteurs. Le backend met les tâches en file et
+les exécute une par une. Il enregistre les étapes et le nombre d'images
+ou de requêtes traitées. L'interface lit cet état périodiquement
+jusqu'à la fin de l'expérience. Au redémarrage du serveur, une tâche
+interrompue est signalée comme échouée.
+
+Chaque expérience possède un identifiant et un dossier sous
+\path{app/experiments/}. Ce dossier contient la configuration, l'état,
+l'index de descripteurs et les fichiers produits par l'évaluation
+lorsqu'elle aboutit. Les fichiers JSON conservent l'état et les
+résultats à afficher, tandis que les exports CSV contiennent les
+métriques et les classements.
+Le serveur peut réutiliser les descripteurs d'une exécution terminée
+après vérification des empreintes du corpus, de la chaîne d'extraction
+et du fichier d'index. Le protocole d'évaluation utilise le même code
+Python que l'évaluation archivée. Les nouveaux fichiers sont écrits
+dans le dossier de l'expérience.
+
+L'historique permet de rouvrir un résultat et de comparer deux
+configurations. La comparaison numérique rapproche les lignes de
+même bloc, distance et \(K\), avec le même nombre de requêtes
+évaluables. Elle exige aussi des empreintes identiques pour le corpus et
+la chaîne d'extraction. Pour chaque exécution, l'interface présente les
+métriques agrégées, leurs variations avec \(K\), les résultats par
+catégorie et des exemples de classement.
+
+Les tests de l'API comparent les résultats de la recherche Web à ceux
+de la commande terminal pour une image indexée et un fichier importé.
+Un autre test compare une exécution par défaut aux tableaux archivés,
+recalcule la mAP à partir des classements complets et vérifie que les
+empreintes des fichiers d'origine restent identiques.
+
+\subsection{Lancement local}
+Depuis la racine du dépôt, installer les dépendances avec
+\path{py -3.13 -m pip install -r app/backend/requirements.txt},
+puis lancer l'API avec
+\path{py -3.13 -B -m uvicorn app.backend.app.main:app}.
+Dans un second terminal, depuis \path{app/frontend/}, les commandes
+\path{npm.cmd ci} et \path{npm.cmd run dev} installent les dépendances
+et démarrent l'interface. Le proxy Vite transmet les appels
+\path{/api} au serveur local.
+
+\clearpage
+La figure~\ref{fig:web-experience} montre une exécution terminée avec
+les trois blocs, les deux distances, \(K\in\{5,10,15\}\) et
+\(\alpha=0{,}5\). Le sélecteur affiche les métriques à \(K=5\).
+
+\resultfigure[!htb]{.88}{application/experience_terminee.png}
+  {Page Expériences après une exécution de la configuration par défaut. La mAP porte sur le classement complet.}
+  {fig:web-experience}
+
+La figure~\ref{fig:web-comparaison} montre deux exécutions sur le même
+corpus. L'interface signale les différences de configuration et aligne
+les scores de la combinaison commune : C, Manhattan, \(K=5\).
+
+\resultfigure[!htb]{1}{application/comparaison_experiences.png}
+  {Comparaison de deux exécutions : configurations et métriques de la combinaison commune.}
+  {fig:web-comparaison}

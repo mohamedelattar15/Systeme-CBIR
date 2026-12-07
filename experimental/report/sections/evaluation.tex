@@ -1,5 +1,5 @@
 \reportneedspace{8\baselineskip}
-\section{Protocole expérimental et métriques}
+\subsection{Protocole expérimental et métriques}
 \label{sec:protocole}
 Le moteur compare chaque image aux 179 autres dans un index fixe.
 Les trois représentations et les deux distances donnent ainsi
@@ -37,8 +37,8 @@ le corpus fixe, dont toutes les images, y compris les requêtes,
 servent à ajuster la standardisation. Le transfert vers une
 collection externe reste à évaluer.
 
-\subsection{Reproductibilité et tests}
-Les commandes suivantes s'exécutent depuis la racine avec le lanceur
+\subsubsection{Reproductibilité et tests}
+Les commandes suivantes s'exécutent depuis le dossier \path{experimental/} avec le lanceur
 Python de Windows. Le calcul des descripteurs utilise NumPy et OpenCV
 avec le module \texttt{ximgproc}. Pillow, SciPy et Matplotlib sont
 utilisés pour les images, le prétraitement ou les figures.

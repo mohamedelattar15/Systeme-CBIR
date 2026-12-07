@@ -1,5 +1,5 @@
-\section{Représentation des images et recherche par similarité}
-\subsection{Construction et standardisation des vecteurs}
+\subsection{Représentation des images et recherche par similarité}
+\subsubsection{Construction et standardisation des vecteurs}
 \label{sec:normalisation}
 Le module \path{src/feature_extraction.py} enregistre l'index
 \path{descripteurs_formes.npz} dans le dossier \path{results/features/}.
@@ -27,7 +27,7 @@ l'extracteur reçoit directement un masque vide, il renvoie deux
 vecteurs bruts nuls. Les entrées et les sorties non finies sont rejetées
 aux étapes de calcul ou de chargement concernées.
 
-\subsection{Conception du moteur CBIR}
+\subsubsection{Conception du moteur CBIR}
 Le moteur \path{src/retrieval.py} charge l'index et associe chaque
 nom de fichier à une ligne. Pour une requête indexée, il réutilise
 les coordonnées stockées et retire cette image des candidats. Pour
@@ -39,7 +39,7 @@ Le moteur compare exhaustivement la requête aux candidats, classe
 les distances dans l'ordre croissant, départage les égalités par nom
 et affiche les \(K\) premiers résultats avec leurs distances.
 
-\subsection{Distances et stratégie de fusion}
+\subsubsection{Distances et stratégie de fusion}
 \label{sec:fusion}
 A et B utilisent chacun la distance choisie sur leur seul bloc
 standardisé. Pour C, le moteur attribue le même poids aux deux

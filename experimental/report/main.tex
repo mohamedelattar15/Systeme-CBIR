@@ -44,7 +44,9 @@ La fusion avec la distance de Manhattan atteint une précision moyenne
 rapport au bloc de forme seul, elle gagne \(11{,}41\) points de mAP pour
 \texttt{camel} et en perd \(5{,}48\) pour \texttt{bell}. La
 standardisation étant estimée sur les 180 images, y compris les requêtes,
-ces résultats ne décrivent que ce corpus.
+ces résultats ne décrivent que ce corpus. Une application Web réunit la
+recherche interactive, la consultation des résultats archivés et la
+réexécution du protocole avec des paramètres choisis par l'utilisateur.
 \end{abstract}
 \clearpage
 \tableofcontents
@@ -52,17 +54,29 @@ ces résultats ne décrivent que ce corpus.
 \pagenumbering{arabic}
 \pagestyle{report}
 \sectionfile{introduction}
+\clearpage
+\section{Méthodologie et système CBIR}
 \sectionfile{dataset}
 \sectionfile{preprocessing}
 \sectionfile{descriptors}
 \sectionfile{retrieval}
+\clearpage
+\section{Évaluation expérimentale et discussion}
 \sectionfile{evaluation}
 \sectionfile{results}
+\begingroup
+\setlength{\parskip}{.26em plus .08em minus .04em}
+\setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
 \sectionfile{qualitative}
 \sectionfile{discussion}
-\sectionfile{conclusion}
-\FloatBarrier
 \clearpage
+\endgroup
+\sectionfile{application}
+\clearpage
+\sectionfile{conclusion}
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{Références}
 \bibliographystyle{plain}
 \bibliography{\reportbase references}
 \end{document}
