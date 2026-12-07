@@ -18,7 +18,7 @@ Le module \path{src/preprocessing.py} le produit en quatre étapes.
   \item Recadrer sur la boîte englobante de tous les pixels blancs et
   ajouter une marge noire de huit~pixels sur chaque côté. L'opération
   préserve les proportions, l'orientation, la résolution et les détails
-  présents dans le masque seuillé. Le pipeline n'applique ni
+  présents dans le masque seuillé. La chaîne de traitement n'applique ni
   redimensionnement, ni rotation, ni filtrage morphologique systématique.
 \end{enumerate}
 
@@ -27,7 +27,7 @@ cadre source et retrouve, pixel pour pixel, le masque obtenu juste après
 seuillage. La revue visuelle couvre aussi \texttt{bell-10.jpg}, les
 quatre masques à plusieurs composantes et les 48 silhouettes qui
 touchent un bord. Dans ce dernier cas, la marge ajoute du fond autour
-des pixels disponibles. Le JPEG ne montre rien au-delà du bord d'origine.
+des pixels disponibles, puisque le JPEG ne montre rien au-delà du bord d'origine.
 
 \resultfigure[!t]{.95}{plots/pretraitement_avant_apres.png}
   {Comparaison des JPEG convertis en niveaux de gris et des masques recadrés.}

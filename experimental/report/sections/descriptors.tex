@@ -48,12 +48,12 @@ H_7 &= da(a^2-3b^2)-cb(3a^2-b^2).
 \end{align*}
 Dans le modèle continu, ces moments sont invariants aux translations, aux
 rotations et aux changements d'échelle uniformes. Une réflexion peut
-inverser le signe de \(H_7\). La discrétisation limite ces propriétés.
-L'aire normalisée varie avec l'orientation de la boîte, et le
-périmètre par côtés de pixels dépend de la grille. Les contours colorés
-de la figure~\ref{fig:contours} illustrent les limites des objets
-et sont tracés avec OpenCV. La mesure \(P\) se calcule, elle, par comptage
-des côtés exposés.
+inverser le signe de \(H_7\). La discrétisation limite toutefois ces propriétés : l'aire normalisée varie
+avec l'orientation de la boîte, tandis que le périmètre par côtés de
+pixels dépend de la grille. Les contours colorés de la
+figure~\ref{fig:contours}, tracés avec OpenCV, illustrent les limites
+des objets, alors que la mesure \(P\) se calcule par comptage des côtés
+exposés.
 
 \subsubsection{Descripteurs de squelette}
 \label{sec:squelette}
@@ -89,9 +89,9 @@ Longueur moyenne & \(k^{-1}\sum_{i=1}^{k}\ell_i\) & Taille moyenne des \(k\) bra
 \end{tabularx}
 \end{table}
 
-Si \(k=0\), la longueur moyenne vaut zéro. Les longueurs dépendent de
-la résolution en pixels. Des irrégularités du contour peuvent créer
-de nouvelles ramifications, même après le regroupement des jonctions.
+Si \(k=0\), la longueur moyenne vaut zéro. Comme les longueurs dépendent
+de la résolution en pixels, des irrégularités du contour peuvent créer de
+nouvelles ramifications, même après le regroupement des jonctions.
 
 \resultfigure{1}{plots/contours_squelettes.png}
   {Contours, en orange, et squelettes, en cyan, sur cinq silhouettes prétraitées.}
