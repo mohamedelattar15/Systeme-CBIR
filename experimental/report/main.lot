@@ -1,7 +1,0 @@
-\babel@toc {french}{}\relax 
-\contentsline {table}{\numberline {1}{\ignorespaces Répartition des 180 fichiers par préfixe.}}{2}{table.1}%
-\contentsline {table}{\numberline {2}{\ignorespaces Mesures du bloc de forme et de contour, dans l'ordre du vecteur brut.}}{5}{table.2}%
-\contentsline {table}{\numberline {3}{\ignorespaces Mesures du bloc de squelette, dans l'ordre du vecteur brut.}}{5}{table.3}%
-\contentsline {table}{\numberline {4}{\ignorespaces Distances utilisées seules et contributions par bloc dans la fusion.}}{7}{table.4}%
-\contentsline {table}{\numberline {5}{\ignorespaces Moyennes sur 179 requêtes. Chaque triplet indique précision, rappel et F1.}}{10}{table.5}%
-\contentsline {table}{\numberline {6}{\ignorespaces mAP par catégorie avec la distance de Manhattan.}}{10}{table.6}%
