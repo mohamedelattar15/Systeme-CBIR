@@ -1,0 +1,17 @@
+\babel@toc {french}{}\relax 
+\contentsline {figure}{\numberline {1}{\ignorespaces Exemples par préfixe. JPEG décodés en haut et masques exploratoires au seuil 128 en bas.}}{2}{figure.1}%
+\contentsline {figure}{\numberline {2}{\ignorespaces Occupation du premier plan, niveaux intermédiaires et position du centroïde.}}{3}{figure.2}%
+\contentsline {figure}{\numberline {3}{\ignorespaces Comparaison des JPEG convertis en niveaux de gris et des masques recadrés.}}{4}{figure.3}%
+\contentsline {figure}{\numberline {4}{\ignorespaces Contours, en orange, et squelettes, en cyan, sur cinq silhouettes prétraitées.}}{6}{figure.4}%
+\contentsline {figure}{\numberline {5}{\ignorespaces Distributions des coordonnées standardisées et relation brute entre périmètre normalisé et circularité.}}{9}{figure.5}%
+\contentsline {figure}{\numberline {6}{\ignorespaces Matrice de Pearson des 14 coordonn\'ees utilis\'ees. Le bleu indique une corr\'elation positive et le rouge une corr\'elation n\'egative. \(A_n\), \(P_n\) et \(\mathcal C\) d\'esignent l'aire normalis\'ee, le p\'erim\`etre normalis\'e et la circularit\'e. \(H_i\) d\'esigne le moment de Hu transform\'e. \(L\), \(N_e\), \(N_j\) et \(\bar \ell \) d\'esignent les quatre mesures de squelette dans l'ordre du tableau~\ref {tab:squelette}.}}{9}{figure.6}%
+\contentsline {figure}{\numberline {7}{\ignorespaces Précision, rappel et F1 selon la profondeur, et mAP sur les classements complets.}}{11}{figure.7}%
+\contentsline {figure}{\numberline {8}{\ignorespaces Pomme : les blocs A et C retrouvent cinq pommes avec Manhattan.}}{12}{figure.8}%
+\contentsline {figure}{\numberline {9}{\ignorespaces Oiseau : le bloc A retrouve un oiseau dans les cinq premiers rangs.}}{12}{figure.9}%
+\contentsline {figure}{\numberline {10}{\ignorespaces Singleton \texttt {car-01.jpg} : les premiers voisins du bloc A avec Manhattan portent un autre préfixe.}}{13}{figure.10}%
+\contentsline {figure}{\numberline {11}{\ignorespaces Architecture de l'application et trajet des données pour les trois usages.}}{14}{figure.11}%
+\contentsline {figure}{\numberline {12}{\ignorespaces Page Recherche après une requête sur \texttt {apple-1.jpg}, avec la représentation C, la distance euclidienne et cinq résultats demandés.}}{15}{figure.12}%
+\contentsline {figure}{\numberline {13}{\ignorespaces Recherche comparative pour \texttt {apple-1.jpg} : cinq résultats par bloc et rangs des images communes.}}{15}{figure.13}%
+\contentsline {figure}{\numberline {14}{\ignorespaces Évaluation archivée : graphiques et tableau filtrés à \(K=5\).}}{16}{figure.14}%
+\contentsline {figure}{\numberline {15}{\ignorespaces Page Expériences après une exécution de la configuration par défaut. La mAP porte sur le classement complet.}}{18}{figure.15}%
+\contentsline {figure}{\numberline {16}{\ignorespaces Comparaison de deux exécutions : configurations et métriques de la combinaison commune.}}{18}{figure.16}%
