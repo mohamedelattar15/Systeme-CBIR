@@ -4,6 +4,8 @@
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{.48em plus .12em minus .08em}
 \setlength{\emergencystretch}{1.4em}
+\clubpenalty=10000
+\widowpenalty=10000
 \setlength{\textfloatsep}{17pt plus 4pt minus 3pt}
 \setlength{\intextsep}{14pt plus 3pt minus 3pt}
 \renewcommand{\arraystretch}{1.14}
@@ -42,6 +44,7 @@
 \makeatother
 
 \renewenvironment{abstract}{%
+  \vspace*{.14\textheight}%
   \section*{\abstractname}%
   \begin{list}{}{\setlength{\leftmargin}{.07\linewidth}%
     \setlength{\rightmargin}{.07\linewidth}%
