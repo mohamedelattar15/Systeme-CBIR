@@ -1,0 +1,9 @@
+fastapi
+pydantic>=2
+uvicorn
+python-multipart
+numpy
+scipy
+Pillow
+opencv-contrib-python
+matplotlib
